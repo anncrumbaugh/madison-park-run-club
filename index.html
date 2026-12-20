@@ -29,8 +29,8 @@
   <!-- 1. HEADER -->
   <header class="bg-header w-full">
     <div class="max-w-5xl mx-auto px-6 py-12">
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-cheviot">
-        Madison Park Run Club
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-cheviot leading-tight">
+        Madison Park<br />Run Club
       </h1>
       <div class="mt-5 space-y-1.5 text-sm sm:text-base text-cheviot/90">
         <p>
@@ -100,7 +100,7 @@
       </div>
     </section>
 
-    <!-- 3. ROUTES (No Divider Lines, Dead-Centered Text, Minimalist Route Lines) -->
+    <!-- 3. ROUTES (No Divider Lines, Dead-Centered Text, Soft Route Lines) -->
     <section id="routes" class="max-w-5xl mx-auto px-6 pt-4 pb-8">
       <h2 class="text-xl font-semibold tracking-tight text-cheviot mb-6">
         Routes
@@ -111,126 +111,4 @@
         <div class="h-64 rounded-lg overflow-hidden relative bg-neptune flex items-center justify-center text-center">
           <svg
             viewBox="0 0 240 240"
-            class="absolute inset-0 w-full h-full pointer-events-none"
-            aria-hidden="true"
-          >
-            <path
-              d="M 120 205 L 120 158 C 102 128, 92 78, 108 42 C 115 26, 128 26, 134 42 C 148 78, 138 128, 120 158"
-              fill="none"
-              stroke="#DDFF55"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="opacity-70"
-            />
-          </svg>
-          <div class="relative z-10 flex flex-col items-center justify-center text-center px-6">
-            <h3 class="text-2xl font-bold tracking-tight text-cheviot">Classic</h3>
-            <p class="text-sm font-medium text-cheviot/80 mt-1">Arboretum Loop</p>
-          </div>
-        </div>
-
-        <!-- Route 2: Hilly -->
-        <div class="h-64 rounded-lg overflow-hidden relative bg-neptune flex items-center justify-center text-center">
-          <svg
-            viewBox="0 0 240 240"
-            class="absolute inset-0 w-full h-full pointer-events-none"
-            aria-hidden="true"
-          >
-            <path
-              d="M 120 208 L 120 156 L 116 118 L 124 76 L 120 34"
-              fill="none"
-              stroke="#DDFF55"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="opacity-70"
-            />
-            <circle cx="120" cy="34" r="4" fill="#DDFF55" class="opacity-70" />
-          </svg>
-          <div class="relative z-10 flex flex-col items-center justify-center text-center px-6">
-            <h3 class="text-2xl font-bold tracking-tight text-cheviot">Hilly</h3>
-            <p class="text-sm font-medium text-cheviot/80 mt-1">Out &amp; Back</p>
-          </div>
-        </div>
-
-        <!-- Route 3: Wild Card (Plain Background) -->
-        <div class="h-64 rounded-lg overflow-hidden relative bg-neptune flex items-center justify-center text-center">
-          <div class="relative z-10 flex flex-col items-center justify-center text-center px-6">
-            <h3 class="text-2xl font-bold tracking-tight text-cheviot">Wild Card</h3>
-            <p class="text-sm font-medium text-cheviot/80 mt-1">Captain's Choice</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. ADDITIONAL INFORMATION (Center-Aligned, Matching Routes Card Surface) -->
-    <section id="additional-info" class="max-w-5xl mx-auto px-6 pt-4 pb-16">
-      <div class="bg-neptune rounded-lg p-10 md:p-12 flex flex-col items-center justify-center text-center">
-        <p class="text-base sm:text-lg font-medium text-cheviot/95 leading-relaxed max-w-2xl">
-          Madison Park Run Club is a community run club that meets every Thursday. All Paces are welcome. See you soon!
-        </p>
-        <p class="text-base sm:text-lg font-medium text-cheviot/95 leading-relaxed max-w-2xl mt-4">
-          In the meantime, join our group chat
-        </p>
-        <a
-          href="https://chat.whatsapp.com/GkCkuQhLlXlBPzXrJibrzo"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-6 inline-flex items-center justify-center px-6 py-3 rounded-md bg-isotonic text-midnight font-semibold text-sm tracking-wide hover:opacity-90 transition"
-        >
-          Join the Run Club Group Chat
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Automatically keep the next 3 Thursdays current starting Dec 24, 2026 -->
-  <script>
-    (function () {
-      const startFloor = new Date(2026, 11, 24); // Dec 24, 2026
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      let firstRun = new Date(Math.max(today.getTime(), startFloor.getTime()));
-      const daysUntilThursday = (4 - firstRun.getDay() + 7) % 7;
-      firstRun.setDate(firstRun.getDate() + daysUntilThursday);
-
-      const grid = document.getElementById('runs-grid');
-      if (!grid) return;
-
-      const formatter = new Intl.DateTimeFormat('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      });
-
-      const cards = [0, 1, 2].map((offset) => {
-        const d = new Date(firstRun);
-        d.setDate(firstRun.getDate() + offset * 7);
-        const isNext = offset === 0;
-        const badgeClass = isNext
-          ? 'bg-black text-white px-2.5 h-6 inline-flex items-center text-xs font-semibold uppercase tracking-wider rounded'
-          : 'border border-black text-black px-2.5 h-6 inline-flex items-center text-xs font-semibold uppercase tracking-wider rounded';
-        const label = isNext ? 'Next Run' : 'Upcoming Run';
-
-        return `
-          <article class="flex flex-col justify-between p-6 bg-white text-black rounded-lg h-full">
-            <div class="h-6 inline-flex items-center mb-4">
-              <span class="${badgeClass}">${label}</span>
-            </div>
-            <div>
-              <p class="text-xl font-bold tracking-tight text-black leading-snug">${formatter.format(d)}</p>
-              <p class="text-sm font-medium text-black/70 mt-1">Thursday</p>
-            </div>
-          </article>
-        `;
-      });
-
-      grid.innerHTML = cards.join('');
-    })();
-  </script>
-
-</body>
-</html>
+            class="absolute inset-0
