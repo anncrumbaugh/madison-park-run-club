@@ -4,14 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Madison Park Run Club</title>
-  <!-- Google Fonts: Barlow Condensed & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -33,29 +31,29 @@
     };
   </script>
 </head>
-<body class="bg-[#D2E4F0] text-[#1A2E26] antialiased min-h-screen flex flex-col">
+<body class="bg-lightblue text-evergreen antialiased min-h-screen flex flex-col">
 
   <!-- 1. HEADER -->
-  <header class="w-full bg-[#D2E4F0] border-b border-[#1A2E26]/15">
+  <header class="w-full border-b border-evergreen/15">
     <div class="max-w-5xl mx-auto px-6 py-14 sm:py-16">
-      <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#6E6A85] mb-3">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-cloudpurple mb-3">
         Seattle, WA &mdash; Every Thursday
       </p>
-      <h1 class="font-display font-black uppercase text-6xl sm:text-8xl tracking-tight text-[#1A2E26] leading-[0.88]">
+      <h1 class="font-display font-black uppercase text-6xl sm:text-8xl tracking-tight text-evergreen leading-[0.88]">
         Madison Park<br />Run Club
       </h1>
-      <div class="mt-8 pt-6 border-t border-[#1A2E26]/15 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10 text-xs sm:text-sm uppercase tracking-wider">
+      <div class="mt-8 pt-6 border-t border-evergreen/15 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10 text-xs sm:text-sm uppercase tracking-wider text-evergreen/90">
         <p>
-          <span class="font-bold text-[#6E6A85] mr-2">When</span>
-          <span class="font-semibold text-[#1A2E26]">Thursdays &middot; 7:00 AM (Dec 21: 9:00 AM)</span>
+          <span class="font-bold text-cloudpurple mr-2">When</span>
+          <span class="font-semibold text-evergreen">Thursdays &middot; 7:00 AM (Dec 21: 9:00 AM)</span>
         </p>
         <p>
-          <span class="font-bold text-[#6E6A85] mr-2">Where</span>
+          <span class="font-bold text-cloudpurple mr-2">Where</span>
           <a
-            href="#"
+            href="https://www.google.com/maps/dir//Starbucks+Coffee+Company,+4000+E+Madison+St,+Seattle,+WA+98112/@47.6340936,-122.2834003,17z/data=!3m1!5s0x549014b5f4b55fb7:0xc6b23c51a6e5e3f6!4m17!1m7!3m6!1s0x549014ca75c38ced:0x924640994e27dba5!2sStarbucks+Coffee+Company!8m2!3d47.63409!4d-122.28082!16s%2Fg%2F1wd3vrls!4m8!1m0!1m5!1m1!1s0x549014ca75c38ced:0x924640994e27dba5!2m2!1d-122.28082!2d47.63409!3e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-semibold text-[#1A2E26] underline decoration-[#1A2E26]/40 underline-offset-4 hover:text-[#F4A261] hover:decoration-[#F4A261] transition"
+            class="font-semibold text-evergreen underline decoration-evergreen/40 underline-offset-4 hover:text-peach hover:decoration-peach transition"
           >
             Madison Park Starbucks &nearr;
           </a>
@@ -68,52 +66,52 @@
 
     <!-- 2. UPCOMING RUNS -->
     <section id="upcoming-runs" class="max-w-5xl mx-auto px-6 py-12">
-      <div class="flex items-end justify-between border-b border-[#1A2E26]/20 pb-3 mb-6">
-        <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-wide text-[#1A2E26] leading-none">
+      <div class="flex items-end justify-between border-b border-evergreen/20 pb-3 mb-6">
+        <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-wide text-evergreen leading-none">
           Upcoming Runs
         </h2>
-        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6E6A85]">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-cloudpurple">
           01 / Schedule
         </span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Card 1: Late Run -->
-        <article class="flex flex-col justify-between p-6 bg-[#F2EFE6] text-[#1A2E26] rounded-2xl h-full border border-[#1A2E26]/10">
+        <!-- Late Run: Dec 21 -->
+        <article class="flex flex-col justify-between p-6 bg-ecru text-evergreen rounded-2xl h-full border border-evergreen/10">
           <div class="h-6 inline-flex items-center mb-6">
-            <span class="bg-[#F4A261] text-[#1A2E26] px-3 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em] rounded-full">
+            <span class="bg-peach text-evergreen px-3 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em] rounded-full">
               Late Run &middot; 9:00 AM
             </span>
           </div>
           <div>
-            <p class="font-display font-black uppercase text-3xl tracking-tight text-[#1A2E26] leading-none">December 21, 2026</p>
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6A85] mt-2">Monday &middot; 9:00 AM</p>
+            <p class="font-display font-black uppercase text-3xl tracking-tight text-evergreen leading-none">December 21, 2026</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-cloudpurple mt-2">Monday &middot; 9:00 AM</p>
           </div>
         </article>
 
-        <!-- Card 2: Winter Break / Off -->
-        <article class="flex flex-col justify-between p-6 bg-[#F2EFE6] text-[#1A2E26] rounded-2xl h-full border border-[#1A2E26]/10">
+        <!-- Winter Break: Dec 31 -->
+        <article class="flex flex-col justify-between p-6 bg-ecru text-evergreen rounded-2xl h-full border border-evergreen/10">
           <div class="h-6 inline-flex items-center mb-6">
-            <span class="border border-[#6E6A85]/60 text-[#6E6A85] px-3 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em] rounded-full">
+            <span class="border border-cloudpurple/60 text-cloudpurple px-3 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em] rounded-full">
               Winter Break / Off
             </span>
           </div>
           <div>
-            <p class="font-display font-black uppercase text-3xl tracking-tight text-[#1A2E26]/65 leading-none">December 31, 2026</p>
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6A85]/80 mt-2">Thursday &middot; No Run</p>
+            <p class="font-display font-black uppercase text-3xl tracking-tight text-evergreen/65 leading-none">December 31, 2026</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-cloudpurple/80 mt-2">Thursday &middot; No Run</p>
           </div>
         </article>
 
-        <!-- Card 3: Upcoming Run -->
-        <article class="flex flex-col justify-between p-6 bg-[#F2EFE6] text-[#1A2E26] rounded-2xl h-full border border-[#1A2E26]/10">
+        <!-- Regular Run: Jan 7 -->
+        <article class="flex flex-col justify-between p-6 bg-ecru text-evergreen rounded-2xl h-full border border-evergreen/10">
           <div class="h-6 inline-flex items-center mb-6">
-            <span class="border border-[#1A2E26] text-[#1A2E26] px-3 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em] rounded-full">
+            <span class="border border-evergreen text-evergreen px-3 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em] rounded-full">
               Upcoming Run
             </span>
           </div>
           <div>
-            <p class="font-display font-black uppercase text-3xl tracking-tight text-[#1A2E26] leading-none">January 7, 2027</p>
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6A85] mt-2">Thursday &middot; 7:00 AM</p>
+            <p class="font-display font-black uppercase text-3xl tracking-tight text-evergreen leading-none">January 7, 2027</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-cloudpurple mt-2">Thursday &middot; 7:00 AM</p>
           </div>
         </article>
       </div>
@@ -121,31 +119,31 @@
 
     <!-- 3. RUN CLUB NOTES -->
     <section id="about" class="max-w-5xl mx-auto px-6 pt-4 pb-20">
-      <div class="flex items-end justify-between border-b border-[#1A2E26]/20 pb-3 mb-6">
-        <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-wide text-[#1A2E26] leading-none">
+      <div class="flex items-end justify-between border-b border-evergreen/20 pb-3 mb-6">
+        <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-wide text-evergreen leading-none">
           Run Club Notes
         </h2>
-        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6E6A85]">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-cloudpurple">
           02 / Info
         </span>
       </div>
-      <div class="bg-[#F2EFE6] border border-[#1A2E26]/10 rounded-2xl p-8 md:p-12">
-        <ul class="space-y-5 text-base sm:text-lg text-[#1A2E26]/90 leading-relaxed max-w-3xl mx-auto">
+      <div class="bg-ecru border border-evergreen/10 rounded-2xl p-8 md:p-12">
+        <ul class="space-y-5 text-base sm:text-lg text-evergreen/90 leading-relaxed max-w-3xl mx-auto">
           <li class="flex items-start gap-3">
-            <span class="mt-2.5 h-2.5 w-2.5 rounded-full bg-[#F4A261] shrink-0" aria-hidden="true"></span>
+            <span class="mt-2.5 h-2.5 w-2.5 rounded-full bg-peach shrink-0" aria-hidden="true"></span>
             <span>We run 3&ndash;5 miles, looping through the Arboretum, a Madrona out-and-back or by group consensus.</span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="mt-2.5 h-2.5 w-2.5 rounded-full bg-[#F4A261] shrink-0" aria-hidden="true"></span>
+            <span class="mt-2.5 h-2.5 w-2.5 rounded-full bg-peach shrink-0" aria-hidden="true"></span>
             <span>This is a community run club. All paces are welcome. We are excited to see you soon. In the meantime, join our group chat.</span>
           </li>
         </ul>
         <div class="mt-10 flex justify-center">
           <a
-            href="#"
+            href="https://chat.whatsapp.com/GkCkuQhLlXlBPzXrJibrzo"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#F4A261] text-[#1A2E26] font-bold text-xs uppercase tracking-[0.14em] hover:opacity-90 transition"
+            class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-peach text-evergreen font-bold text-xs uppercase tracking-[0.14em] hover:opacity-90 transition"
           >
             Join the Group Chat
           </a>
@@ -156,3 +154,4 @@
   </main>
 
 </body>
+</html>
