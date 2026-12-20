@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#002233] selection:bg-[#DDFF55] selection:text-[#002233]">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madison Park Run Club</title>
+  <meta name="description" content="Madison Park Run Club is a community run club. All paces are welcome. Every Thursday, 7:00 AM at Madison Park Starbucks." />
+
+  <!-- Google Fonts: Barlow Condensed (editorial display) + Inter (clean UI & body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#002233',  // Midnight Dreams
+            neptune: '#11425D',   // Neptune's Wrath
+            isotonic: '#DDFF55',  // Isotonic Water
+            cheviot: '#F6F2E8',   // Cheviot
+            pacific: '#C0D6EA',   // Pacific Panorama
+            grape: '#C5C0C9',     // Grape Mist
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          letterSpacing: {
+            editorial: '0.2em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .headline-editorial {
+      font-family: "Barlow Condensed", sans-serif;
+      font-style: italic;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.88;
+    }
+
+    .subtle-grid {
+      background-image:
+        linear-gradient(to right, rgba(192, 214, 234, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(192, 214, 234, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #002233;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #11425D;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #DDFF55;
+    }
+  </style>
+</head>
+<body class="bg-midnight text-cheviot font-sans antialiased overflow-x-hidden">
+
+  <!-- 1. Header (background: #002233, text: #F6F2E8) -->
+  <header class="bg-midnight text-cheviot border-b border-neptune">
+    <div class="max-w-6xl mx-auto px-6 md:px-12 py-12 md:py-20">
+      <div class="flex flex-col items-start gap-7">
+        <!-- Stacked bold italic uppercase title aligned left-center -->
+        <h1 class="headline-editorial text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-cheviot flex flex-col">
+          <span>Madison Park</span>
+          <span class="text-isotonic">Run Club</span>
+        </h1>
+
+        <!-- When & Where directly below title inside header -->
+        <div class="flex flex-col gap-2.5 text-sm sm:text-base font-medium">
+          <p class="flex flex-wrap items-baseline gap-2.5">
+            <span class="text-xs font-black uppercase tracking-editorial text-isotonic">When:</span>
+            <span class="text-cheviot">Every Thursday, 7:00 AM</span>
+          </p>
+          <p class="flex flex-wrap items-baseline gap-2.5">
+            <span class="text-xs font-black uppercase tracking-editorial text-isotonic">Where:</span>
+            <a
+              href="#map-link"
+              data-map-query="Madison Park Starbucks, Seattle, WA"
+              class="inline-flex items-center gap-1.5 text-cheviot hover:text-isotonic underline decoration-isotonic/70 underline-offset-4 transition-colors"
+            >
+              <span>Madison Park Starbucks</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Upcoming Runs (background: #F6F2E8, text: #002233) -->
+  <section id="upcoming" class="bg-cheviot text-midnight py-16 md:py-24 px-6 md:px-12 border-b border-neptune/15">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="headline-editorial text-5xl sm:text-6xl text-midnight mb-10">
+        Upcoming Runs
+      </h2>
+
+      <!-- Dynamically populated with the next 3 Thursday runs at 7:00 AM starting Dec 24, 2026 -->
+      <div id="upcoming-runs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 3. Routes (background: #002233, text: #F6F2E8) -->
+  <section id="routes" class="bg-midnight text-cheviot py-16 md:py-24 px-6 md:px-12 border-b border-neptune">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="headline-editorial text-5xl sm:text-6xl text-cheviot mb-10">
+        Routes
+      </h2>
+
+      <!-- 3-column grid with IDENTICAL height, padding, typography, alignment, and scrim across all three cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Card 1: Classic / 4 mile loop -->
+        <article class="relative h-[340px] rounded-sm overflow-hidden border border-pacific/25 bg-cheviot flex flex-col justify-end group">
+          <!-- Minimalist inline SVG map inspired by the Washington Park Arboretum loop -->
+          <svg
+            viewBox="0 0 360 360"
+            preserveAspectRatio="xMidYMid slice"
+            aria-label="Minimalist map of the Classic 4 mile loop around Washington Park Arboretum"
+            class="absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-105"
+          >
+            <!-- Base land -->
+            <rect width="360" height="360" fill="#F6F2E8" />
+            <!-- Lake Washington & Union Bay water -->
+            <path d="M 300 0 L 360 0 L 360 360 L 295 360 Q 305 270 310 190 Q 315 110 285 45 Z" fill="#C0D6EA" />
+            <path d="M 0 0 L 220 0 Q 175 40 120 35 Q 60 30 0 65 Z" fill="#C0D6EA" />
+            <!-- Washington Park Arboretum green zone -->
+            <path d="M 75 40 Q 130 28 165 55 L 172 225 Q 140 275 88 265 Q 65 180 75 40 Z" fill="#C5C0C9" fill-opacity="0.35" />
+            <!-- Broadmoor simplified block -->
+            <path d="M 182 70 L 235 65 L 240 175 L 185 185 Z" fill="#C5C0C9" fill-opacity="0.18" />
+            <!-- Subtle street grid -->
+            <g stroke="#002233" stroke-opacity="0.12" stroke-width="1.5" fill="none">
+              <path d="M 275 155 L 125 278" />
+              <path d="M 255 0 L 255 240" />
+              <path d="M 20 0 L 20 360" />
+              <path d="M 0 180 L 305 180" />
+              <path d="M 0 260 L 295 260" />
+              <path d="M 230 95 L 300 95" />
+            </g>
+            <!-- Classic Loop Route Path (Madison Park -> E Madison St -> Arboretum Loop -> return) -->
+            <path
+              d="M 272 156 L 138 266 Q 118 265 106 238 Q 92 180 100 95 Q 108 42 132 48 Q 152 60 150 115 Q 148 180 138 266 L 272 156"
+              fill="none"
+              stroke="#002233"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="2 11"
+            />
+            <path
+              d="M 272 156 L 138 266 Q 118 265 106 238 Q 92 180 100 95 Q 108 42 132 48 Q 152 60 150 115 Q 148 180 138 266 L 272 156"
+              fill="none"
+              stroke="#DDFF55"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="2 11"
+            />
+            <!-- Start/Finish marker at Madison Park Starbucks -->
+            <circle cx="272" cy="156" r="8" fill="#002233" />
+            <circle cx="272" cy="156" r="4" fill="#DDFF55" />
+            <!-- Arboretum north turnaround marker -->
+            <circle cx="118" cy="48" r="5" fill="#F6F2E8" stroke="#002233" stroke-width="2.5" />
+          </svg>
+
+          <!-- Dark gradient scrim at bottom -->
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/75 to-midnight/15 pointer-events-none"></div>
+
+          <!-- Uniform card text block -->
+          <div class="relative z-10 p-7 flex flex-col items-start">
+            <h3 class="headline-editorial text-4xl text-isotonic">
+              Classic
+            </h3>
+            <p class="text-xs font-bold uppercase tracking-editorial text-cheviot mt-2">
+              4 mile loop
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2: Hilly / 4 mile out-and-back -->
+        <article class="relative h-[340px] rounded-sm overflow-hidden border border-pacific/25 bg-cheviot flex flex-col justify-end group">
+          <!-- Minimalist inline SVG map inspired by Madison Park to Hi-Spot Cafe out-and-back -->
+          <svg
+            viewBox="0 0 360 360"
+            preserveAspectRatio="xMidYMid slice"
+            aria-label="Minimalist map of the Hilly 4 mile out-and-back route"
+            class="absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-105"
+          >
+            <!-- Base land -->
+            <rect width="360" height="360" fill="#F6F2E8" />
+            <!-- Lake Washington shoreline on east side -->
+            <path d="M 285 0 L 360 0 L 360 360 L 265 360 Q 258 265 268 185 Q 282 110 295 45 Z" fill="#C0D6EA" />
+            <!-- Subtle park patches -->
+            <path d="M 65 0 L 145 0 L 135 125 Q 100 135 72 105 Z" fill="#C5C0C9" fill-opacity="0.32" />
+            <path d="M 195 215 L 250 220 L 245 258 L 192 252 Z" fill="#C5C0C9" fill-opacity="0.32" />
+            <!-- Subtle street grid -->
+            <g stroke="#002233" stroke-opacity="0.12" stroke-width="1.5" fill="none">
+              <path d="M 265 55 L 70 155" />
+              <path d="M 165 0 L 165 360" />
+              <path d="M 235 0 L 235 360" />
+              <path d="M 0 100 L 290 100" />
+              <path d="M 0 190 L 268 190" />
+              <path d="M 0 275 L 265 275" />
+            </g>
+            <!-- Hilly Out-and-Back Path (Madison Park south along McGilvra / 32nd to Hi-Spot Cafe) -->
+            <path
+              d="M 255 58 L 255 122 Q 250 148 228 164 Q 208 180 218 205 L 182 208 L 182 248 L 148 250 L 148 292"
+              fill="none"
+              stroke="#002233"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="2 11"
+            />
+            <path
+              d="M 255 58 L 255 122 Q 250 148 228 164 Q 208 180 218 205 L 182 208 L 182 248 L 148 250 L 148 292"
+              fill="none"
+              stroke="#DDFF55"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="2 11"
+            />
+            <!-- Start/Finish marker at Madison Park Starbucks -->
+            <circle cx="255" cy="58" r="8" fill="#002233" />
+            <circle cx="255" cy="58" r="4" fill="#DDFF55" />
+            <!-- Turnaround marker near Hi-Spot Cafe -->
+            <circle cx="148" cy="292" r="5" fill="#F6F2E8" stroke="#002233" stroke-width="2.5" />
+          </svg>
+
+          <!-- Dark gradient scrim at bottom -->
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/75 to-midnight/15 pointer-events-none"></div>
+
+          <!-- Uniform card text block -->
+          <div class="relative z-10 p-7 flex flex-col items-start">
+            <h3 class="headline-editorial text-4xl text-isotonic">
+              Hilly
+            </h3>
+            <p class="text-xs font-bold uppercase tracking-editorial text-cheviot mt-2">
+              4 mile out-and-back
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Wild Card / Route by group consensus -->
+        <article class="relative h-[340px] rounded-sm overflow-hidden border border-pacific/25 bg-neptune subtle-grid flex flex-col justify-end group">
+          <!-- Dark gradient scrim at bottom -->
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/75 to-midnight/15 pointer-events-none"></div>
+
+          <!-- Uniform card text block -->
+          <div class="relative z-10 p-7 flex flex-col items-start">
+            <h3 class="headline-editorial text-4xl text-isotonic">
+              Wild Card
+            </h3>
+            <p class="text-xs font-bold uppercase tracking-editorial text-cheviot mt-2">
+              Route by group consensus
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Additional Information (background: #11425D, text: #F6F2E8) -->
+  <section id="additional-info" class="bg-neptune text-cheviot py-16 md:py-24 px-6 md:px-12">
+    <div class="max-w-3xl mx-auto flex flex-col items-center text-center gap-6">
+      <h2 class="headline-editorial text-4xl sm:text-5xl text-cheviot">
+        Additional Information
+      </h2>
+
+      <p class="text-base sm:text-lg font-medium text-cheviot/95 leading-relaxed">
+        Madison Park Run Club is a community run club. All paces are welcome.
+      </p>
+
+      <a
+        href="https://chat.whatsapp.com/GkCkuQhLlXlBPzXrJibrzo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 px-8 py-4 bg-isotonic hover:bg-cheviot text-midnight text-xs font-black uppercase tracking-[0.22em] rounded-sm transition-colors duration-200 inline-flex items-center gap-2.5 shadow-lg"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>Join WhatsApp</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer class="bg-midnight text-grape py-8 px-6 md:px-12 border-t border-pacific/15 text-center">
+    <p class="text-[11px] font-semibold uppercase tracking-editorial">
+      &copy; <span id="current-year">2026</span> Madison Park Run Club
+    </p>
+  </footer>
+
+  <!-- Dynamic "Next 3 Thursday Runs at 7:00 AM" Script -->
+  <script>
+    function getNextThreeThursdays() {
+      const now = new Date();
+      // Anchor start date: Thursday, December 24, 2026 at 7:00 AM
+      const anchor = new Date(2026, 11, 24, 7, 0, 0, 0);
+
+      let firstRun;
+      if (now < anchor) {
+        firstRun = new Date(anchor);
+      } else {
+        firstRun = new Date(now);
+        const day = firstRun.getDay(); // 4 = Thursday
+        let daysUntilThu = (4 - day + 7) % 7;
+        if (daysUntilThu === 0 && (now.getHours() > 7 || (now.getHours() === 7 && now.getMinutes() > 0))) {
+          daysUntilThu = 7;
+        }
+        firstRun.setDate(firstRun.getDate() + daysUntilThu);
+        firstRun.setHours(7, 0, 0, 0);
+      }
+
+      const runs = [];
+      for (let i = 0; i < 3; i++) {
+        const d = new Date(firstRun);
+        d.setDate(firstRun.getDate() + i * 7);
+        runs.push(d);
+      }
+      return runs;
+    }
+
+    function renderUpcomingRuns() {
+      const grid = document.getElementById('upcoming-runs-grid');
+      if (!grid) return;
+
+      const runs = getNextThreeThursdays();
+
+      const fullDateFormatter = new Intl.DateTimeFormat('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      });
+
+      const shortDateFormatter = new Intl.DateTimeFormat('en-US', {
+        month: 'short',
+        day: 'numeric',
+      });
+
+      grid.innerHTML = runs.map((dateObj, idx) => {
+        const isNext = idx === 0;
+        const badgeClass = isNext
+          ? 'bg-isotonic text-midnight'
+          : 'bg-midnight text-cheviot';
+        const badgeLabel = isNext ? 'Next Run' : 'Upcoming';
+        const cardStyle = isNext
+          ? 'bg-white border-midnight shadow-sm'
+          : 'bg-white/60 border-neptune/25';
+
+        return `
+          <article class="p-7 border ${cardStyle} rounded-sm flex flex-col justify-between gap-6">
+            <div>
+              <span class="inline-block px-3 py-1 ${badgeClass} text-[10px] font-black uppercase tracking-[0.2em] rounded-sm mb-5">
+                ${badgeLabel}
+              </span>
+              <h3 class="headline-editorial text-4xl text-midnight mb-2">
+                ${shortDateFormatter.format(dateObj)}
+              </h3>
+              <p class="text-sm font-medium text-neptune">
+                ${fullDateFormatter.format(dateObj)}
+              </p>
+            </div>
+            <div class="pt-4 border-t border-neptune/15 flex items-center justify-between text-xs font-bold uppercase tracking-editorial text-midnight">
+              <span>7:00 AM</span>
+              <span class="text-neptune">Starbucks</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    renderUpcomingRuns();
+  </script>
+</body>
+</html>
