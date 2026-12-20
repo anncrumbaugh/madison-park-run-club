@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Madison Park Run Club</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231A2E26'/%3E%3Cpath d='M10 47 Q24 38 32 16 Q40 38 54 47 Q32 41 10 47 Z' fill='%23F4A261'/%3E%3Cpath d='M32 16 Q29 25 25 30 Q32 27 39 30 Q35 25 32 16 Z' fill='%23F2EFE6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,6 +26,7 @@
           fontFamily: {
             display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
           },
         },
       },
@@ -34,31 +35,54 @@
 </head>
 <body class="bg-lightblue text-evergreen antialiased min-h-screen flex flex-col">
 
-  <!-- 1. HEADER -->
-  <header class="w-full border-b border-evergreen/15">
+  <!-- 1. HEADER WITH OFF-CENTER POLAROID -->
+  <header class="w-full border-b border-evergreen/15 overflow-x-clip">
     <div class="max-w-5xl mx-auto px-6 py-14 sm:py-16">
-      <p class="text-xs font-bold uppercase tracking-[0.2em] text-cloudpurple mb-3">
-        Seattle, WA &mdash; Every Thursday
-      </p>
-      <h1 class="font-display font-black uppercase text-6xl sm:text-8xl tracking-tight text-evergreen leading-[0.88]">
-        Madison Park<br />Run Club
-      </h1>
-      <div class="mt-8 pt-6 border-t border-evergreen/15 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10 text-xs sm:text-sm uppercase tracking-wider text-evergreen/90">
-        <p>
-          <span class="font-bold text-cloudpurple mr-2">When</span>
-          <span class="font-semibold text-evergreen">Thursdays &middot; 7:00 AM (Dec 24: 9:00 AM)</span>
-        </p>
-        <p>
-          <span class="font-bold text-cloudpurple mr-2">Where</span>
-          <a
-            href="https://www.google.com/maps/dir//Starbucks+Coffee+Company,+4000+E+Madison+St,+Seattle,+WA+98112/@47.6340936,-122.2834003,17z/data=!3m1!5s0x549014b5f4b55fb7:0xc6b23c51a6e5e3f6!4m17!1m7!3m6!1s0x549014ca75c38ced:0x924640994e27dba5!2sStarbucks+Coffee+Company!8m2!3d47.63409!4d-122.28082!16s%2Fg%2F1wd3vrls!4m8!1m0!1m5!1m1!1s0x549014ca75c38ced:0x924640994e27dba5!2m2!1d-122.28082!2d47.63409!3e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-evergreen underline decoration-evergreen/40 underline-offset-4 hover:text-peach hover:decoration-peach transition"
-          >
-            Madison Park Starbucks &nearr;
-          </a>
-        </p>
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-10 md:gap-8">
+        
+        <!-- Left: Title & Details -->
+        <div class="flex-1">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-cloudpurple mb-3">
+            Seattle, WA &mdash; Every Thursday
+          </p>
+          <h1 class="font-display font-black uppercase text-6xl sm:text-8xl tracking-tight text-evergreen leading-[0.88]">
+            Madison Park<br />Run Club
+          </h1>
+          <div class="mt-8 pt-6 border-t border-evergreen/15 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10 text-xs sm:text-sm uppercase tracking-wider text-evergreen/90">
+            <p>
+              <span class="font-bold text-cloudpurple mr-2">When</span>
+              <span class="font-semibold text-evergreen">Thursdays &middot; 7:00 AM (Dec 24: 9:00 AM)</span>
+            </p>
+            <p>
+              <span class="font-bold text-cloudpurple mr-2">Where</span>
+              <a
+                href="https://www.google.com/maps/dir//Starbucks+Coffee+Company,+4000+E+Madison+St,+Seattle,+WA+98112/@47.6340936,-122.2834003,17z/data=!3m1!5s0x549014b5f4b55fb7:0xc6b23c51a6e5e3f6!4m17!1m7!3m6!1s0x549014ca75c38ced:0x924640994e27dba5!2sStarbucks+Coffee+Company!8m2!3d47.63409!4d-122.28082!16s%2Fg%2F1wd3vrls!4m8!1m0!1m5!1m1!1s0x549014ca75c38ced:0x924640994e27dba5!2m2!1d-122.28082!2d47.63409!3e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-evergreen underline decoration-evergreen/40 underline-offset-4 hover:text-peach hover:decoration-peach transition"
+              >
+                Madison Park Starbucks &nearr;
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Off-Center Tilted Polaroid -->
+        <div class="self-end md:self-center md:-mt-4 md:mr-2 shrink-0">
+          <figure class="bg-white p-3 pb-5 shadow-xl rounded-sm rotate-[6deg] hover:rotate-[2deg] transition-transform duration-300 w-56 sm:w-64 border border-evergreen/10">
+            <div class="aspect-square overflow-hidden bg-evergreen/10">
+              <img
+                src="sunrise.jpeg"
+                alt="Sunrise view of Mount Rainier over Lake Washington from Madison Park"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+            <figcaption class="font-hand text-2xl text-evergreen text-center mt-3 leading-none">
+              7:00 AM views
+            </figcaption>
+          </figure>
+        </div>
+
       </div>
     </div>
   </header>
