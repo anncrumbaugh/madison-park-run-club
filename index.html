@@ -99,6 +99,81 @@
       </div>
     </section>
 
-    <!-- 3. ABOUT MADISON PARK RUN CLUB (Nike Run Club style, 3 crisp bullets) -->
-    <section id="about" class="max-w-5xl mx-auto px-6 pt-2 pb-10">
-      <h2 class="text-xl font-semibold tracking
+    <!-- 3. MADISON PARK RUN CLUB -->
+    <section id="about" class="max-w-5xl mx-auto px-6 pt-2 pb-16">
+      <h2 class="text-xl font-semibold tracking-tight text-cheviot mb-6">
+        Madison Park Run Club
+      </h2>
+      <div class="bg-neptune rounded-lg p-8 md:p-10">
+        <ul class="space-y-4 text-base sm:text-lg text-cheviot/95 leading-relaxed max-w-3xl">
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-2 w-2 rounded-full bg-isotonic shrink-0" aria-hidden="true"></span>
+            <span><strong class="text-cheviot font-semibold">Running:</strong> We run 3&ndash;5 miles, looping through the Arboretum, a Madrona out-and-back, or by group consensus.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-2 w-2 rounded-full bg-isotonic shrink-0" aria-hidden="true"></span>
+            <span><strong class="text-cheviot font-semibold">Community:</strong> This is a community run club. All paces are welcome. We are excited to see you soon. In the meantime, join our group chat.</span>
+          </li>
+        </ul>
+        <div class="mt-8 flex justify-center">
+          <a
+            href="https://chat.whatsapp.com/GkCkuQhLlXlBPzXrJibrzo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-isotonic text-midnight font-semibold text-sm tracking-wide hover:opacity-90 transition"
+          >
+            Join the Group Chat
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const startFloor = new Date(2026, 11, 24);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let firstRun = new Date(Math.max(today.getTime(), startFloor.getTime()));
+      const daysUntilThursday = (4 - firstRun.getDay() + 7) % 7;
+      firstRun.setDate(firstRun.getDate() + daysUntilThursday);
+
+      const grid = document.getElementById('runs-grid');
+      if (!grid) return;
+
+      const formatter = new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      });
+
+      const cards = [0, 1, 2].map((offset) => {
+        const d = new Date(firstRun);
+        d.setDate(firstRun.getDate() + offset * 7);
+        const isNext = offset === 0;
+        const badgeClass = isNext
+          ? 'bg-black text-white px-2.5 h-6 inline-flex items-center text-xs font-semibold uppercase tracking-wider rounded'
+          : 'border border-black text-black px-2.5 h-6 inline-flex items-center text-xs font-semibold uppercase tracking-wider rounded';
+        const label = isNext ? 'Next Run' : 'Upcoming Run';
+
+        return `
+          <article class="flex flex-col justify-between p-6 bg-white text-black rounded-lg h-full">
+            <div class="h-6 inline-flex items-center mb-4">
+              <span class="${badgeClass}">${label}</span>
+            </div>
+            <div>
+              <p class="text-xl font-bold tracking-tight text-black leading-snug">${formatter.format(d)}</p>
+              <p class="text-sm font-medium text-black/70 mt-1">Thursday</p>
+            </div>
+          </article>
+        `;
+      });
+
+      grid.innerHTML = cards.join('');
+    })();
+  </script>
+
+</body>
+</html>
