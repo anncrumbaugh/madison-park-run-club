@@ -16,11 +16,11 @@
       theme: {
         extend: {
           colors: {
-            midnight: '#002233',
-            header: '#071A26',
-            neptune: '#11425D',
-            cheviot: '#F8FAFC',
-            isotonic: '#DDFF55',
+            skybg: '#B3D5E8',
+            cream: '#F6F8EC',
+            solar: '#F26419',
+            amberaura: '#F4A22B',
+            ink: '#0B202E',
           },
           fontFamily: {
             display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
@@ -30,30 +30,36 @@
       },
     };
   </script>
+  <style>
+    .aura-header {
+      background:
+        radial-gradient(circle at 82% 48%, rgba(242, 100, 25, 0.85) 0%, rgba(244, 162, 43, 0.6) 20%, rgba(246, 248, 236, 0.85) 42%, rgba(179, 213, 232, 1) 70%);
+    }
+  </style>
 </head>
-<body class="bg-midnight text-cheviot antialiased min-h-screen flex flex-col">
+<body class="bg-skybg text-ink antialiased min-h-screen flex flex-col">
 
-  <!-- 1. HEADER (Nike Editorial Hero) -->
-  <header class="bg-header w-full border-b border-cheviot/15">
+  <!-- 1. HEADER (Sunrise Aura Editorial Hero) -->
+  <header class="aura-header w-full border-b border-ink/15">
     <div class="max-w-5xl mx-auto px-6 py-14 sm:py-16">
-      <p class="text-xs font-bold uppercase tracking-[0.2em] text-isotonic mb-3">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-solar mb-3">
         Seattle, WA &mdash; Every Thursday
       </p>
-      <h1 class="font-display font-black uppercase text-6xl sm:text-8xl tracking-tight text-cheviot leading-[0.88]">
+      <h1 class="font-display font-black uppercase text-6xl sm:text-8xl tracking-tight text-ink leading-[0.88]">
         Madison Park<br />Run Club
       </h1>
-      <div class="mt-8 pt-6 border-t border-cheviot/15 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10 text-xs sm:text-sm uppercase tracking-wider text-cheviot/90">
+      <div class="mt-8 pt-6 border-t border-ink/15 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10 text-xs sm:text-sm uppercase tracking-wider text-ink/90">
         <p>
-          <span class="font-bold text-cheviot/50 mr-2">When</span>
-          <span class="font-semibold text-cheviot">Thursdays &middot; 7:00 AM</span>
+          <span class="font-bold text-ink/55 mr-2">When</span>
+          <span class="font-semibold text-ink">Thursdays &middot; 7:00 AM</span>
         </p>
         <p>
-          <span class="font-bold text-cheviot/50 mr-2">Where</span>
+          <span class="font-bold text-ink/55 mr-2">Where</span>
           <a
             href="https://www.google.com/maps/dir//Starbucks+Coffee+Company,+4000+E+Madison+St,+Seattle,+WA+98112/@47.4677248,-122.2770688,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x549014ca75c38ced:0x924640994e27dba5!2m2!1d-122.28082!2d47.63409?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-semibold text-cheviot underline decoration-cheviot/40 underline-offset-4 hover:text-isotonic hover:decoration-isotonic transition"
+            class="font-semibold text-ink underline decoration-ink/40 underline-offset-4 hover:text-solar hover:decoration-solar transition"
           >
             Madison Park Starbucks &nearr;
           </a>
@@ -64,51 +70,51 @@
 
   <main class="flex-1">
 
-    <!-- 2. UPCOMING RUNS (Strict B&W, Sharp Architectural Cards, Exact Baseline) -->
+    <!-- 2. UPCOMING RUNS (Sharp Architectural Cards, Exact Baseline) -->
     <section id="upcoming-runs" class="max-w-5xl mx-auto px-6 py-12">
-      <div class="flex items-end justify-between border-b border-white/25 pb-3 mb-6">
-        <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-wide text-white leading-none">
+      <div class="flex items-end justify-between border-b border-ink/25 pb-3 mb-6">
+        <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-wide text-ink leading-none">
           Upcoming Runs
         </h2>
-        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/60">
           01 / Schedule
         </span>
       </div>
 
       <div id="runs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <article class="flex flex-col justify-between p-6 bg-white text-black rounded-none h-full border border-white">
+        <article class="flex flex-col justify-between p-6 bg-cream text-ink rounded-none h-full border border-ink/15">
           <div class="h-6 inline-flex items-center mb-6">
-            <span class="bg-black text-white px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]">
+            <span class="bg-ink text-cream px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]">
               Next Run
             </span>
           </div>
           <div>
-            <p class="font-display font-black uppercase text-3xl tracking-tight text-black leading-none">December 24, 2026</p>
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-black/60 mt-2">Thursday</p>
+            <p class="font-display font-black uppercase text-3xl tracking-tight text-ink leading-none">December 24, 2026</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60 mt-2">Thursday</p>
           </div>
         </article>
 
-        <article class="flex flex-col justify-between p-6 bg-white text-black rounded-none h-full border border-white">
+        <article class="flex flex-col justify-between p-6 bg-cream text-ink rounded-none h-full border border-ink/15">
           <div class="h-6 inline-flex items-center mb-6">
-            <span class="border border-black text-black px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]">
+            <span class="border border-ink text-ink px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]">
               Upcoming Run
             </span>
           </div>
           <div>
-            <p class="font-display font-black uppercase text-3xl tracking-tight text-black leading-none">December 31, 2026</p>
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-black/60 mt-2">Thursday</p>
+            <p class="font-display font-black uppercase text-3xl tracking-tight text-ink leading-none">December 31, 2026</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60 mt-2">Thursday</p>
           </div>
         </article>
 
-        <article class="flex flex-col justify-between p-6 bg-white text-black rounded-none h-full border border-white">
+        <article class="flex flex-col justify-between p-6 bg-cream text-ink rounded-none h-full border border-ink/15">
           <div class="h-6 inline-flex items-center mb-6">
-            <span class="border border-black text-black px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]">
+            <span class="border border-ink text-ink px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]">
               Upcoming Run
             </span>
           </div>
           <div>
-            <p class="font-display font-black uppercase text-3xl tracking-tight text-black leading-none">January 7, 2027</p>
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-black/60 mt-2">Thursday</p>
+            <p class="font-display font-black uppercase text-3xl tracking-tight text-ink leading-none">January 7, 2027</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60 mt-2">Thursday</p>
           </div>
         </article>
       </div>
@@ -116,23 +122,23 @@
 
     <!-- 3. MADISON PARK RUN CLUB -->
     <section id="about" class="max-w-5xl mx-auto px-6 pt-4 pb-20">
-      <div class="flex items-end justify-between pb-3 mb-4">
-        <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-wide text-cheviot leading-none">
+      <div class="flex items-end justify-between border-b border-ink/25 pb-3 mb-6">
+        <h2 class="font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-wide text-ink leading-none">
           Madison Park Run Club
         </h2>
-        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-cheviot/50">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/60">
           02 / Info
         </span>
       </div>
-      <div class="bg-neptune border border-cheviot/10 rounded-none p-8 md:p-12">
-        <ul class="space-y-5 text-base sm:text-lg text-cheviot/95 leading-relaxed max-w-3xl mx-auto">
+      <div class="bg-cream border border-ink/15 rounded-none p-8 md:p-12">
+        <ul class="space-y-5 text-base sm:text-lg text-ink/90 leading-relaxed max-w-3xl mx-auto">
           <li class="flex items-start gap-3">
-            <span class="mt-2.5 h-2 w-2 bg-isotonic shrink-0" aria-hidden="true"></span>
-            <span><strong class="text-cheviot font-semibold">Running:</strong> We run 3&ndash;5 miles, looping through the Arboretum, a Madrona out-and-back or by group consensus.</span>
+            <span class="mt-2.5 h-2.5 w-2.5 bg-solar shrink-0" aria-hidden="true"></span>
+            <span><strong class="text-ink font-semibold">Running:</strong> We run 3&ndash;5 miles, looping through the Arboretum, a Madrona out-and-back or by group consensus.</span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="mt-2.5 h-2 w-2 bg-isotonic shrink-0" aria-hidden="true"></span>
-            <span><strong class="text-cheviot font-semibold">Community:</strong> This is a community run club. All paces are welcome. We are excited to see you soon. In the meantime, join our group chat.</span>
+            <span class="mt-2.5 h-2.5 w-2.5 bg-solar shrink-0" aria-hidden="true"></span>
+            <span><strong class="text-ink font-semibold">Community:</strong> This is a community run club. All paces are welcome. We are excited to see you soon. In the meantime, join our group chat.</span>
           </li>
         </ul>
         <div class="mt-10 flex justify-center">
@@ -140,7 +146,7 @@
             href="https://chat.whatsapp.com/GkCkuQhLlXlBPzXrJibrzo"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-isotonic text-midnight font-bold text-xs uppercase tracking-[0.14em] hover:scale-[1.03] active:scale-[0.98] transition"
+            class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-solar text-cream font-bold text-xs uppercase tracking-[0.14em] hover:scale-[1.03] active:scale-[0.98] transition"
           >
             Join the Group Chat
           </a>
@@ -174,18 +180,18 @@
         d.setDate(firstRun.getDate() + offset * 7);
         const isNext = offset === 0;
         const badgeClass = isNext
-          ? 'bg-black text-white px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]'
-          : 'border border-black text-black px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]';
+          ? 'bg-ink text-cream px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]'
+          : 'border border-ink text-ink px-2.5 h-6 inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em]';
         const label = isNext ? 'Next Run' : 'Upcoming Run';
 
         return `
-          <article class="flex flex-col justify-between p-6 bg-white text-black rounded-none h-full border border-white">
+          <article class="flex flex-col justify-between p-6 bg-cream text-ink rounded-none h-full border border-ink/15">
             <div class="h-6 inline-flex items-center mb-6">
               <span class="${badgeClass}">${label}</span>
             </div>
             <div>
-              <p class="font-display font-black uppercase text-3xl tracking-tight text-black leading-none">${formatter.format(d)}</p>
-              <p class="text-xs font-semibold uppercase tracking-[0.12em] text-black/60 mt-2">Thursday</p>
+              <p class="font-display font-black uppercase text-3xl tracking-tight text-ink leading-none">${formatter.format(d)}</p>
+              <p class="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60 mt-2">Thursday</p>
             </div>
           </article>
         `;
